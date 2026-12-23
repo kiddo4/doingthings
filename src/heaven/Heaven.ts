@@ -19,7 +19,7 @@ export class Heaven {
 
   constructor(host: HTMLElement, hooks: Hooks) {
     this.hooks = hooks; const w = host.clientWidth || innerWidth || 1280, h = host.clientHeight || innerHeight || 720; this.small = w / h < 0.95 || w < 760;
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 0.92; host.appendChild(this.renderer.domElement);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 0.74; host.appendChild(this.renderer.domElement);
     this.camera.aspect = w / h; this.half = 22 * Math.tan((FOV * Math.PI) / 360) * (w / h); this.world.add(this.sky.mesh, this.key, this.key.target, this.fill);
     this.key.castShadow = true; this.key.shadow.mapSize.setScalar(this.small ? 1024 : 2048); this.key.shadow.radius = 5; this.key.shadow.bias = -0.0008; this.key.shadow.normalBias = 0.035; const c = this.key.shadow.camera; c.left = c.bottom = -11; c.right = c.top = 11; c.near = 1; c.far = 50;
   }

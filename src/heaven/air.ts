@@ -17,7 +17,8 @@ export class Sky {
       void main(){vec2 p=(v-.5)*vec2(aspect,1.)+look;float y=clamp(v.y+look.y,0.,1.);vec3 c=mix(low,mid,smoothstep(0.,.48,y));c=mix(c,top,smoothstep(.4,1.,y));
       vec2 w=p*vec2(1.5,3.2)+vec2(time*.006,0.);float f=fbm(w+fbm(w*1.7+4.)*1.3);c=mix(c,mix(mid,vec3(1.,.97,.9),.55),smoothstep(.46,.86,f)*.6*(1.-stars*.75));
       vec2 d=p-sun*vec2(aspect,1.);float r=length(d),a=atan(d.y,d.x);float beam=n(vec2(a*7.+time*.03,1.))*.6+n(vec2(a*19.-time*.05,7.))*.4;
-      c+=glow*(exp(-r*r*16.)*.85+exp(-r*2.7)*.42+rays*smoothstep(.42,.95,beam)*exp(-r*1.35)*.75);
+      c+=glow*(exp(-r*r*16.)*.5+exp(-r*2.7)*.3+rays*smoothstep(.42,.95,beam)*exp(-r*1.35)*.6);
+      float peak=max(c.r,max(c.g,c.b));c*=mix(1.,(.62+.3*(1.-exp(-(peak-.62)/.3)))/max(peak,.001),step(.62,peak)); // The sun glows, it never glares.
       if(stars>0.){vec2 g=p*46.;vec2 id=floor(g);float s=h(id);vec2 o=fract(g)-.5-(vec2(h(id+3.),h(id+7.))-.5)*.7;c+=stars*step(.93,s)*smoothstep(.12,0.,length(o))*(.55+.45*sin(time*1.6+s*90.))*smoothstep(.35,.8,v.y)*vec3(1.,.93,.8);}
       c+=flash*vec3(.85,.9,1.);c+=(h(v*917.+time)-.5)*.018;gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>

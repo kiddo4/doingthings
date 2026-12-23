@@ -14,7 +14,7 @@ const SERVICES = ['Research', 'Prototypes', 'Design', 'Software', 'AI products']
 
 export default function App() {
   const [ready, setReady] = useState(false), [sound, setSound] = useState(false), [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [room, setRoom] = useState(0), [met, setMet] = useState(false), [service, setService] = useState(0), [picked, setPicked] = useState<string | null>(null), [brief, setBrief] = useState(false), [copied, setCopied] = useState(false), [ink, setInk] = useState(true);
+  const [room, setRoom] = useState(0), [met, setMet] = useState(false), [service, setService] = useState(0), [picked, setPicked] = useState<string | null>(null), [brief, setBrief] = useState(false), [copied, setCopied] = useState(false), [ink, setInk] = useState(false);
   const score = useRef<FilmScore | null>(null), wants = useRef(true), list = useRef<HTMLDialogElement>(null), hand = useRef<HTMLDivElement>(null), mist = useRef<HTMLDivElement>(null), sections = useRef<(HTMLElement | null)[]>([]);
   const input = useRef<Input>({ scene: 0, q: 0, wipe: 0, motion }), chosen = useRef<(id: string | null) => void>(() => {});
   const choose = useCallback((id: string | null) => { setPicked(id); chosen.current(id); }, []);
@@ -38,7 +38,7 @@ export default function App() {
       // The mist is thickest exactly on the line between two scenes.
       const arriving = now ? Math.max(0, 1 - gone / reach) : 0, leaving = last ? 0 : Math.max(0, 1 - (box.height - gone) / reach), wipe = leaving > arriving ? leaving : -arriving;
       Object.assign(input.current, { scene: now, q, wipe }); if (mist.current) mist.current.style.opacity = String(Math.min(1, Math.max(0, Math.abs(wipe) * 2.1 - 0.95)));
-      setRoom(now); setInk(SCENES[now].ink); score.current?.scene(now); setMet(now === 1 && q > 0.42); if (now === 2) setService(Math.min(SERVICES.length - 1, Math.floor(q * 1.25 * SERVICES.length)));
+      setRoom(now); setInk(now === SCENES.length - 1); score.current?.scene(now); setMet(now === 1 && q > 0.42); if (now === 2) setService(Math.min(SERVICES.length - 1, Math.floor(q * 1.25 * SERVICES.length)));
     };
     const scroll = () => { if (!frame) frame = requestAnimationFrame(read); }; addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); read();
     return () => { cancelAnimationFrame(frame); removeEventListener('scroll', scroll); removeEventListener('resize', scroll); };

@@ -22,7 +22,7 @@ function lettering(text: string, height: number, color: string) {
 
 /** One. A god, checking his phone. */
 export function neptune(h: Heaven, parts: Parts): Scene {
-  const light: Light = { top: '#5f9fd0', mid: '#f4d9ae', low: '#f3b985', sun: [0.02, 0.2], glow: '#ffd38a', rays: 0.55, lit: '#fff4df', dark: '#b98a83' };
+  const light: Light = { top: '#3f7299', mid: '#dcb27c', low: '#cf8a58', sun: [0.02, 0.2], glow: '#e8a24c', rays: 0.5, lit: '#ecd3ac', dark: '#94625c' };
   const base = start(h, light, [[3, 16, 1.6, 17, -9, -26, 11, 2], [9, 13, -1.2, 10, 4.6, -3, 7.5, 0], [21, 7, -2.5, 8, 8, 5, 7, 0]]), bolt = new Bolt();
   const size = 21, god = new THREE.Group(), body = stone(parts.neptune, size); body.position.y = -9.6; body.rotation.y = h.tune.face; god.add(body);
   const phone = device(1.02, 2.12, '/work/zigo.webp', dark(), 0.14, 0.11); phone.position.set(...h.tune.phone); phone.rotation.set(-0.12, 0.28, 0.1); god.add(phone);
@@ -30,7 +30,7 @@ export function neptune(h: Heaven, parts: Parts): Scene {
   const wide = h.half > 6, big = wide ? Math.min(h.half * 0.8, 8) : Math.min(h.half * 1.65, 5.4), left = lettering('doing', big, OXBLOOD), right = lettering('things', big, OXBLOOD);
   if (wide) { left.position.set(-h.half * 0.82, 3.6, -5); right.position.set(h.half * 0.79, 2.1, -5); } else { left.position.set(-h.half * 0.18, 11.7, -5); right.position.set(h.half * 0.2, 9.3, -5); }
   left.renderOrder = right.renderOrder = -2; base.group.add(left, right);
-  const strike = (at: THREE.Vector3) => { h.flash = 1; h.shake = 0.7; h.hooks.sound('slam', 1, at.x / h.half); bolt.strike(new THREE.Vector3(at.x + (Math.random() - 0.5) * 7, 13, -2), at, 0.055, 4); };
+  const strike = (at: THREE.Vector3) => { h.flash = 0.55; h.shake = 0.7; h.hooks.sound('slam', 1, at.x / h.half); bolt.strike(new THREE.Vector3(at.x + (Math.random() - 0.5) * 7, 13, -2), at, 0.055, 4); };
   return {
     ...base, light, bolts: [bolt], sun: { at: new THREE.Vector3(-7, 11, 9), color: 0xffe2b4, power: 3.4, fill: 0.85 },
     shot(q, out) { const far = h.small ? 30 : 24; out.from.set(0, lerp(3.4, 4.8, q), lerp(far, far * 0.62, ramp(q, 0, 1))); out.to.set(0, lerp(3.1, 5.6, q) + (h.half > 6 ? 0 : (1 - q) * 2.1), 0); },
@@ -42,7 +42,7 @@ export function neptune(h: Heaven, parts: Parts): Scene {
 
 /** Two. The most famous almost-touch in the world, finished. */
 export function touch(h: Heaven): Scene {
-  const light: Light = { top: '#86b3cf', mid: '#efe3c8', low: '#e7b98d', sun: [0, 0.02], glow: '#ffe2a8', rays: 0.35, lit: '#fff7e8', dark: '#a98d8c' };
+  const light: Light = { top: '#5c8aa3', mid: '#d6bd94', low: '#c98f62', sun: [0, 0.02], glow: '#e9b05e', rays: 0.35, lit: '#ead6b6', dark: '#8a6a68' };
   const base = start(h, light, [[4, 14, -1, 18, -8, -24, 11, 3], [12, 9, -6.2, 13, 5, 1.5, 8, 0]]), burst = new Dust(h.small ? 260 : 620, new THREE.Vector3(9, 7, 6), true), bolt = new Bolt(); base.dust.push(burst);
   const k = h.small ? 0.0068 : Math.min(0.0098, h.half / 1010), y0 = h.small ? 1.6 : 0.9;
   // Both figures hang from their fingertips, so the touch always lands in the same place.
@@ -59,7 +59,7 @@ export function touch(h: Heaven): Scene {
     update(q) {
       const t = ramp(q, 0.06, 0.42), away = ramp(q, 0.48, 0.72), sway = Math.sin(h.time * 0.8) * 0.05 * (1 - t), gap = lerp(h.small ? 1.5 : 3.6, 0.015, t) + away * (h.small ? 1.1 : 1.7);
       adam.position.set(-gap, y0 - (1 - t) * 0.7 + sway, 0); god.position.set(gap, y0 + (1 - t) * 0.9 - sway, 0.02); adam.rotation.z = (1 - t) * -0.05; god.rotation.z = (1 - t) * -0.06;
-      if (t > 0.985 && !met) { met = true; burst.fire(); h.flash = 1; h.shake = 0.8; h.hooks.sound('slam', 1, 0); bolt.strike(new THREE.Vector3(0.4, 9, 0.4), new THREE.Vector3(0, y0, 0.5), 0.05, 4); } if (t < 0.9) met = false;
+      if (t > 0.985 && !met) { met = true; burst.fire(); h.flash = 0.55; h.shake = 0.8; h.hooks.sound('slam', 1, 0); bolt.strike(new THREE.Vector3(0.4, 9, 0.4), new THREE.Vector3(0, y0, 0.5), 0.05, 4); } if (t < 0.9) met = false;
       const charge = ramp(t, 0.55, 1), born = ramp(q, 0.45, 0.68); flare.scale.setScalar((0.6 + charge * 3 + (met ? 2.2 : 0)) * (1 + Math.sin(h.time * 31) * 0.06 * charge)); (flare.material as THREE.MeshBasicMaterial).opacity = charge * (1 - born * 0.55);
       app.visible = born > 0.01; app.scale.setScalar(Math.max(0.01, born) * (h.small ? 0.92 : 1.18)); app.position.set(0, y0 + born * 0.2 + Math.sin(h.time) * 0.08, 1.3); app.rotation.set(0, (1 - born) * Math.PI * 3 + Math.sin(h.time * 0.6) * 0.22 + h.lean.x * 0.25, 0);
       rays.scale.setScalar(Math.max(0.001, ramp(q, 0.46, 0.7))); rays.rotation.z = h.time * 0.05;
@@ -70,7 +70,7 @@ export function touch(h: Heaven): Scene {
 
 /** Three. Honest labour, new tools. */
 export function craft(h: Heaven, parts: Parts): Scene {
-  const light: Light = { top: '#2f7dc0', mid: '#a5cfe8', low: '#fbe6c4', sun: [0.34, 0.36], glow: '#fff0c4', rays: 0.3, lit: '#ffffff', dark: '#8fa3bd' };
+  const light: Light = { top: '#2a669b', mid: '#7fb0cc', low: '#e3c496', sun: [0.34, 0.36], glow: '#e6c587', rays: 0.3, lit: '#e6e2d8', dark: '#6d84a0' };
   const base = start(h, light, [[6, 15, 0, 18, -8, -26, 11, 3], [14, 11, -4.1, 11, 4.5, -3, 7.5, 0], [24, 5, -5.2, 9, 8, 6, 7, 0]]), man = new THREE.Group(), body = stone(parts.hero, 11.4, 0xffdfae); body.position.y = 5.8; body.rotation.z = Math.PI; man.add(body);
   // A column, brought up to working height, and a laptop.
   const profile = [[1.25, 0], [1.25, 0.25], [1.05, 0.4], [0.84, 0.55], [0.78, 4.2], [0.98, 4.42], [1.2, 4.6], [1.2, 4.85], [0, 4.85]].map(([x, y]) => new THREE.Vector2(x, y)), shaft = new THREE.LatheGeometry(profile, 72), p = shaft.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y > 0.5 && y < 4.3) { const a = Math.atan2(p.getZ(i), p.getX(i)), f = 1 - 0.055 * Math.abs(Math.cos(a * 10)); p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * f); } } shaft.setAttribute('shade', new THREE.BufferAttribute(new Float32Array(p.count).fill(1), 1)); shaft.computeVertexNormals();
@@ -90,7 +90,7 @@ export function craft(h: Heaven, parts: Parts): Scene {
 
 /** Four. She has people for that now. They are agents. */
 export function queen(h: Heaven, parts: Parts): Scene {
-  const light: Light = { top: '#4e4f98', mid: '#ef9a8c', low: '#ffd48d', sun: [0.2, -0.04], glow: '#ffb46a', rays: 0.5, lit: '#ffc9b0', dark: '#8a4f80' };
+  const light: Light = { top: '#4e4f98', mid: '#ef9a8c', low: '#eeb16c', sun: [0.2, -0.04], glow: '#ee9a50', rays: 0.5, lit: '#eaad96', dark: '#7a4472' };
   const base = start(h, light, [[7, 15, -3.4, 18, -9, -26, 11, 1], [16, 12, -4.4, 11, 4.6, -2.5, 7.5, 0], [26, 5, -5.4, 9, 8, 6, 7, 0]]), x = h.half > 6 ? h.half * 0.34 : 0, bust = new THREE.Group(), body = stone(parts.queen, 8.6, 0xffa07a), rays = glory(72, 2.75, 5.1, 9), disc = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.08, 16, 120), gilt()), ring = new THREE.Group();
   body.position.set(0, -4.5, 0); body.rotation.y = h.tune.queen; rays.position.set(0, 1.3, -2.4); disc.position.copy(rays.position); bust.add(body, rays, disc, ring); bust.position.x = x; base.group.add(bust); const veil = new Clouds([{ x: x + 2.6, y: -3.9, z: 4.2, size: 6.4, kind: 0 }, { x: x - 2.2, y: -4.4, z: 4.4, size: 6.8, kind: 2 }], light); veil.mesh.renderOrder = 2; base.clouds.push(veil); base.group.add(veil.mesh);
   const ids = ['carry', 'buildar', 'bookai', 'unfold', 'meno', 'loveup'], agents = ids.map(id => { const g = device(1.12, 2.4, `/work/${id}.webp`, dark(), 0.15, 0.1); ring.add(g); return g; }); ring.position.y = -1.1; const wide = Math.min(4.9, h.half * 0.95);
@@ -105,7 +105,7 @@ export function queen(h: Heaven, parts: Parts): Scene {
 export type Relics = Scene & { choose(id: string | null): void };
 /** Five. Everything the studio has made, hung in the evening sky. */
 export function relics(h: Heaven, parts: Parts): Relics {
-  const light: Light = { top: '#141d4d', mid: '#5b4a8c', low: '#f0a07a', sun: [0, -0.3], glow: '#ff9f62', rays: 0.35, stars: 1, lit: '#ffd2bb', dark: '#3d3a78' };
+  const light: Light = { top: '#141d4d', mid: '#5b4a8c', low: '#f0a07a', sun: [0, -0.3], glow: '#ff9f62', rays: 0.35, stars: 1, lit: '#e8b49c', dark: '#3d3a78' };
   const base = start(h, light, [[8, 14, -3, 20, -14, -30, 12, 3], [18, 11, -5.4, 13, 9, 1, 8, 0]], 140), bird = stone(parts.eagle, 5.6, 0xffa97c); bird.position.set(0, -4.9, 0); bird.rotation.y = 0.5; const rays = glory(64, 1.9, 5.2, 12); rays.position.set(0, -1.4, -1.6); base.group.add(bird, rays);
   const n = projects.length, radius = 9.2, scale = h.small ? 0.92 : 1.12, all = projects.map((project, i) => {
     const tile = !project.shot, w = (project.wide ? 3 : tile ? 1.7 : 1.5) * scale, hh = (project.id === 'carryon' || project.id === 'kraite' ? 2.32 : project.wide ? 1.6 : tile ? 1.7 : 3.05) * scale, g = device(w, hh, `/work/${project.id}${tile ? '-icon' : ''}.webp`, gilt(), (tile ? 0.36 : project.wide ? 0.12 : 0.2) * scale, 0.14); g.traverse(o => { o.userData.id = project.id; }); base.group.add(g); return { id: project.id, g, i, near: 0 };
@@ -131,12 +131,12 @@ export function relics(h: Heaven, parts: Parts): Relics {
 
 /** Six. He is pointing at you. */
 export function reach(h: Heaven): Scene {
-  const light: Light = { top: '#e9a85a', mid: '#ffdf9f', low: '#fff2d6', sun: [h.half > 6 ? 0.04 : 0, 0.02], glow: '#fff0c0', rays: 0.7, lit: '#fffaf0', dark: '#d89f78' };
+  const light: Light = { top: '#c67f3a', mid: '#e3b566', low: '#e6c48c', sun: [h.half > 6 ? 0.04 : 0, 0.02], glow: '#edbb62', rays: 0.6, lit: '#f0d9b2', dark: '#ad7450' };
   const base = start(h, light, [[10, 14, -1, 19, -8, -26, 12, 3], [20, 10, -6, 13, 5, 1, 8, 0]]), k = h.small ? 0.0062 : Math.min(0.0098, h.half / 1010), wide = h.half > 6, tip = new THREE.Vector3(wide ? h.half * 0.03 : -h.half * 0.12, wide ? -0.55 : 0.6, 0), burst = new Dust(h.small ? 260 : 620, new THREE.Vector3(9, 7, 6), true), bolt = new Bolt(), god = new THREE.Group();
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1606 * k, 1120 * k), new THREE.MeshBasicMaterial({ map: picture('/heaven/god.webp'), transparent: true, toneMapped: false, depthWrite: false })); mesh.position.set(0.492 * 1606 * k, -0.052 * 1120 * k, 0); god.add(mesh); const under = new Clouds([{ x: 900 * k, y: -640 * k, z: 0.6, size: 1050 * k, kind: 2 }, { x: 1500 * k, y: -440 * k, z: 0.9, size: 900 * k, kind: 1 }, { x: 1700 * k, y: 150 * k, z: 1, size: 700 * k, kind: 3 }], light); god.add(under.mesh); base.clouds.push(under);
   burst.points.position.copy(tip).setZ(0.8); base.dust.push(burst); base.group.add(god, burst.points, bolt.group);
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.33, 0.37, 64), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, toneMapped: false, depthWrite: false })); halo.position.copy(tip).setZ(0.3); base.group.add(halo); let last = -9;
-  const spark = () => { if (h.time - last < 3) return; last = h.time; burst.fire(); h.flash = 1; h.shake = 0.9; h.hooks.sound('slam', 1, 0); bolt.strike(new THREE.Vector3(tip.x - 1, 9, 0.4), tip.clone().setZ(0.5), 0.05, 5); h.hooks.touch(); };
+  const spark = () => { if (h.time - last < 3) return; last = h.time; burst.fire(); h.flash = 0.55; h.shake = 0.9; h.hooks.sound('slam', 1, 0); bolt.strike(new THREE.Vector3(tip.x - 1, 9, 0.4), tip.clone().setZ(0.5), 0.05, 5); h.hooks.touch(); };
   return {
     ...base, light, bolts: [bolt], sun: { at: new THREE.Vector3(-4, 9, 9), color: 0xffe6bf, power: 3, fill: 1 },
     shot(_q, out) { const far = h.small ? 25 : 21; out.from.set(0, 0.3, far); out.to.set(0, 0.2, 0); },
