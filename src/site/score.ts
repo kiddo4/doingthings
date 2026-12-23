@@ -85,10 +85,10 @@ export class FilmScore {
 
   private tick() {
     if (!this.active || document.hidden || !this.ctx) return;
-    const scales = this.chapter === 7 ? [110, 130.81, 164.81, 207.65] : this.chapter >= 8 ? [220, 277.18, 329.63, 415.3, 440, 659.25] : [164.81, 220, 246.94, 329.63, 440, 493.88];
+    const scales = this.chapter === 1 ? [110, 130.81, 164.81, 207.65] : this.chapter >= 4 ? [220, 277.18, 329.63, 415.3, 440, 659.25] : [164.81, 220, 246.94, 329.63, 440, 493.88];
     const sequence = [0, 2, 4, 1, 3, 2, 5, 1];
     const note = scales[sequence[this.beat % sequence.length] % scales.length];
-    if (this.beat % 4 !== 3 || this.chapter === 3) this.note(note, this.chapter === 7 ? 0.04 : 0.095, Math.sin(this.beat * 0.8) * 0.7);
+    if (this.beat % 4 !== 3 || this.chapter === 3) this.note(note, this.chapter === 1 ? 0.03 : 0.05, Math.sin(this.beat * 0.8) * 0.7);
     this.beat++;
   }
 
@@ -99,10 +99,22 @@ export class FilmScore {
     if (!this.ctx || !this.active) return;
     const now = this.ctx.currentTime;
     this.voices.forEach((voice, i) => {
-      if (i % 2 === 0) voice.frequency.setTargetAtTime(([55, 82.4069, 110, 164.8138][i / 2]) * (index === 7 ? 0.89 : index >= 8 ? 1.12246 : 1), now, 1.5);
+      if (i % 2 === 0) voice.frequency.setTargetAtTime(([55, 82.4069, 110, 164.8138][i / 2]) * (index === 1 ? 0.89 : index >= 4 ? 1.12246 : 1), now, 1.5);
     });
-    this.wash(index === 7 ? 0.075 : 0.035);
-    this.note(index >= 8 ? 659.25 : 440, 0.075, -0.45);
+    this.wash(index === 1 ? 0.075 : 0.035);
+    this.note(index >= 4 ? 659.25 : 440, 0.075, -0.45);
+  }
+
+  /** Things hitting things. Every knock also lands on a note, so a mess sounds like music. */
+  hit(kind: 'thud' | 'pop' | 'slam' | 'click', strength: number, pan = 0) {
+    if (!this.active || !this.ctx || !this.master) return;
+    const ctx = this.ctx, now = ctx.currentTime, big = kind === 'slam', level = big ? 0.9 : kind === 'pop' ? 0.3 : 0.07 + strength * 0.4;
+    const osc = ctx.createOscillator(), amp = ctx.createGain(), side = ctx.createStereoPanner(); side.pan.value = pan * 0.7;
+    const [from, to, long] = big ? [150, 28, 0.9] : kind === 'pop' ? [210, 640, 0.13] : kind === 'click' ? [900, 500, 0.05] : [190 - strength * 90, 48, 0.16 + strength * 0.2];
+    osc.type = 'sine'; osc.frequency.setValueAtTime(from, now); osc.frequency.exponentialRampToValueAtTime(to, now + long * 0.6);
+    amp.gain.setValueAtTime(level, now); amp.gain.exponentialRampToValueAtTime(0.0001, now + long); osc.connect(amp).connect(side).connect(this.master); if (big) amp.connect(this.reverb!); osc.start(now); osc.stop(now + long); osc.onended = () => { osc.disconnect(); amp.disconnect(); side.disconnect(); };
+    if (big) this.wash(0.12);
+    if (kind === 'thud' && strength > 0.1) this.note([220, 261.63, 329.63, 392, 440, 523.25, 659.25][Math.floor(Math.random() * 7)], 0.02 + strength * 0.07, pan);
   }
 
   spark() {

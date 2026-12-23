@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 
-const code = ts.transpileModule(readFileSync(new URL('../src/film/score.ts', import.meta.url), 'utf8'), {
+const code = ts.transpileModule(readFileSync(new URL('../src/site/score.ts', import.meta.url), 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
 const { FilmScore } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);

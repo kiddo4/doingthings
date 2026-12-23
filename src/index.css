@@ -4,11 +4,11 @@
 html {
   scroll-behavior:smooth;
   scroll-padding-top:100px;
-  background:#090909
+  background:#f4d9ae
 }
 body {
   margin:0;
-  background:#090909;
+  background:#f4d9ae;
   color:#ecebe6;
   font-family:'DM Sans',Arial,sans-serif;
   -webkit-font-smoothing:antialiased
